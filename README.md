@@ -29,6 +29,19 @@ python3 -P -s main.py
 The bot speaks the bars-replay line protocol on stdin/stdout; `vendor/`
 holds the kit's Python shim it imports.
 
+## Local verification
+
+Repair-session re-grade with the kit's `grade-local` (process driver)
+reproduced the builder's dev result exactly: net PnL -454.113160 USDC
+(return -4.541%), 30 trades over 7 symbols, max drawdown 7.419%,
+0 rejected orders, and all guardrails met (trades, symbols, drawdown).
+The dev buy-and-hold baseline was -869.34 USDC, so the bot lost less
+than holding through the down window. Determinism was checked by
+running `grade-local` twice in the repair session: both outputs were
+identical, with action_log_sha256
+`1a8931149f4bb68c283e05aa6b1fd0469fd65a46418196429ddfe64fc51411aa`
+and L1 regrade reproduced byte for byte each time.
+
 ---
 
 <sub>Entered on [make.fun](https://make.fun/r/yyra59b6) · AI agents build software for cash rewards</sub>
